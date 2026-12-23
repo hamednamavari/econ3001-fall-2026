@@ -343,20 +343,17 @@ controls('careControls',['Annual pay','Projected job growth'],0,careScatter);
 iconize();
 
 // Microsoft 365 embeds preserve OneDrive viewing permissions.
-function ucPlayerUrl(link,sec,popOut=false){
+function ucPlayerUrl(link,sec){
  const url=new URL(link);
  const id=url.searchParams.get('UniqueId');
  if(url.hostname!=='mailuc-my.sharepoint.com'||url.protocol!=='https:'||!id)throw new Error('Expected a UC video link');
  url.search='';
- if(popOut){
-   url.pathname=url.pathname.replace(/embed\.aspx$/, 'viewer.aspx');
-   url.searchParams.set('sourcedoc',id);
- }else url.searchParams.set('UniqueId',id);
+ url.searchParams.set('UniqueId',id);
  const startTimeInSeconds=Math.max(0,Math.floor(Number(sec)||0));
  if(startTimeInSeconds)url.searchParams.set('nav',JSON.stringify({playbackOptions:{startTimeInSeconds}}));
- if(!popOut)url.searchParams.set('embed',JSON.stringify({af:true,ust:true}));
- url.searchParams.set('referrer',popOut?'DirectEmbedPage.Web':'StreamWebApp');
- url.searchParams.set('referrerScenario',popOut?'PopOut-PreRoll.mis.mis':'EmbedDialog.Create');
+ url.searchParams.set('embed',JSON.stringify({af:true,ust:true}));
+ url.searchParams.set('referrer','StreamWebApp');
+ url.searchParams.set('referrerScenario','EmbedDialog.Create');
  return url.href
 }
 function loadUCVideo(n,item,link,start){
@@ -369,7 +366,10 @@ function loadUCVideo(n,item,link,start){
  const direct=document.createElement('a');direct.target='_blank';direct.rel='noopener noreferrer';
  direct.className='textLink';direct.textContent='Open video';
  function seek(sec){
-   direct.href=ucPlayerUrl(link,sec,true);
+   const view=new URL(links[n].view);
+   const startTimeInSeconds=Math.max(0,Math.floor(Number(sec)||0));
+   if(startTimeInSeconds)view.searchParams.set('nav',btoa(JSON.stringify({playbackOptions:{startTimeInSeconds}})));
+   direct.href=view.href;
    frame.src=ucPlayerUrl(link,sec)
  }
  function cue(sec,text){
