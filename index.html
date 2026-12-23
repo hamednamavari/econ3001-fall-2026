@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10263d">
+<meta name="robots" content="noindex,nofollow">
+<title>Applied AI in Economics | ECON 3001 · University of Cincinnati</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="story.css">
+<link rel="preload" href="assets/fonts/Newsreader-400.ttf" as="font" type="font/ttf" crossorigin>
+<script defer src="assets/links.js"></script>
+<script defer src="assets/charts.js"></script>
+<script defer src="assets/healthcare.js"></script>
+<script defer src="assets/ohio.js"></script>
+<script defer src="showcase.js"></script>
+<script defer src="story.js"></script>
+</head>
+<body>
+<a href="#projects" class="skip">Skip to student projects</a>
+<div id="top"></div>
+<header class="masthead"><div class="wrap header">
+<a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="35" height="35"><b>ECON 3001</b><span>University of Cincinnati</span></a>
+<nav aria-label="Page sections"><a href="#top" aria-current="location">Overview</a><a href="#healthcare">Highlights</a><a href="#projects">Projects</a></nav>
+</div></header>
+<main>
+<section id="story" aria-label="Semester highlights">
+<div id="focusFrame">
+<div id="scenes" class="wrap">
+<section class="scene current opening" id="overview" aria-labelledby="title">
+<div class="intro">
+<div class="kicker">Student showcase <span></span> Fall 2026</div>
+<h1 id="title">Applied <em>AI</em><br>in Economics</h1>
+<p>Students began by finding a mistake in an AI answer. By December, they were building dashboards and testing their own ideas about jobs, housing and prices.</p>
+<div class="heroActions"><a class="btn primary" href="#projects"><i data-icon="grid"></i>Explore projects</a><button class="btn secondary" data-open="course"><i data-icon="book"></i>Inside the course</button></div>
+</div>
+
+<div id="mosaic" class="board" aria-label="Explore the semester in numbers and pictures"></div>
+</section>
+<section class="scene highlight" id="healthcare" aria-labelledby="careTitle">
+<div class="narrative">
+<div class="kicker">Featured project <span></span> Group 6</div>
+<h2 id="careTitle">Similar AI exposure.<br><em>Four times</em> the pay.</h2>
+<p>In 2025, median pay was $391,490 for anesthesiologists and $97,550 for registered nurses. The two jobs had nearly identical AI exposure scores.</p>
+<p>Group 6 compared 62 U.S. health care occupations. Once the team accounted for education and job type, the estimated link between AI exposure and pay shrank by <strong>89%</strong>.</p>
+<div class="heroActions" id="careActions"></div>
+</div>
+<div class="evidence">
+<figure class="chart">
+<h4>AI exposure in health care</h4>
+<div class="control" role="group" aria-label="Compare AI exposure with" id="careControls"></div>
+<p class="chartSmall" id="careAxis"></p>
+<div id="carePlot"></div>
+<div id="careInfo" class="readout" aria-live="polite"></div>
+<figcaption>AI exposure measures how closely the abilities a job requires overlap with what AI can do. <button class="textLink" data-open="film-6-275">How the team measured it</button></figcaption>
+</figure>
+<div class="chapterExtras"><button class="videoCue excerpt" data-open="film-6-531"><i data-icon="play"></i><span>How the team tested the link<small>Group 6 · 8:51</small></span></button></div>
+</div>
+</section>
+<section class="scene case" id="highlights" aria-labelledby="moment">
+<div class="narrative">
+<div class="kicker">Behind the work <span></span> Group 12</div>
+<h2 id="moment">A <em>10,000%</em> jump <br>in jobs?</h2>
+<p>When AI matched job records across years, employment for data scientists appeared to skyrocket.</p>
+<p>The students checked the occupation codes. A change in how jobs were classified had distorted the comparison, so they left it out of their results.</p>
+<button class="videoCue caseLink" data-open="film-12-924"><i data-icon="play"></i>Hear how the team caught it <span>15:24</span></button>
+</div>
+<div id="secondBoard" class="board" aria-label="How Group 12 examined occupational data"></div>
+</section>
+</div>
+<div class="guide wrap">
+<button class="advance" id="nextChapter"><span class="mouse" aria-hidden="true"></span><span id="advanceLabel">Scroll to explore</span></button>
+<div id="steps" role="group" aria-label="Jump to a chapter"></div>
+</div>
+</div>
+</section>
+<template id="atlasSource"><figure class="atlas">
+<div id="maparea">
+<canvas id="map" width="1450" height="944" aria-label="Ohio census block groups, shaded by median household income"></canvas>
+<svg viewBox="0 0 720 466" aria-hidden="true" class="pins" id="pins"></svg>
+<div id="tip" role="status" hidden></div>
+</div>
+<figcaption class="mapper">
+<div><label class="selectbox"><select id="measure" aria-label="Ohio map measure"><option>Median household income</option><option>Median home value</option><option>Median age</option><option>Median gross rent</option></select><i data-icon="down"></i></label><span class="source" title="American Community Survey estimates from Group 4. County shoreline from Group 13’s Ohio Block Group Atlas.">Ohio block groups · 2016–20 <abbr title="American Community Survey">ACS</abbr> · <button class="textLink" data-open="work-4">Group 4</button></span></div>
+<div id="scale"></div>
+</figcaption>
+</figure></template>
+<section class="wrap gallery" id="projects" aria-labelledby="projecttitle">
+<div class="kicker">Student work</div>
+<div class="galleryHead"><h2 id="projecttitle">Final projects</h2>
+<div class="fields">
+<label class="search"><i data-icon="search"></i><input type="search" placeholder="Search" aria-label="Search projects by title, topic or group" id="query"></label>
+<label class="filter"><select id="filter" aria-label="Filter projects by theme"><option value="all">All themes</option></select><i data-icon="down"></i></label>
+</div></div>
+<div class="between"><span id="count" aria-live="polite"></span><button id="reset" class="textLink" hidden>Clear filters</button></div>
+<div id="cards"></div>
+</section>
+</main>
+<footer><div class="wrap"><p><b>ECON 3001</b><span>Applied AI in Economics</span></p><p>University of Cincinnati <span>Fall 2026</span></p><a href="#top">Back to top</a></div></footer>
+<dialog id="viewer" aria-labelledby="viewTitle"><div class="theatre"><header class="viewbar"><div><span id="vieweyebrow"></span><h3 id="viewTitle"></h3></div><div id="viewTools"></div><button id="close" aria-label="Close viewer" title="Close" autofocus><i data-icon="close"></i></button></header><div id="body"></div></div></dialog>
+</body></html>
